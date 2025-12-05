@@ -47,16 +47,16 @@ const menuItems = [
     { category: 'makis_empanizados', name: 'Guiyu Crunch', description: 'D: Aguacate, Phila, Cangrejo, Camarón. F: Salmón, Empanizado', price: '$150', image: '/assets/menu.jpg' },
 
     // Temakis
-    { category: 'temakis', name: 'Temaki Surimi', description: 'Cono con Pepino, Phila, Aguacate y Surimi', price: '$45', image: '/assets/menu.jpg' },
-    { category: 'temakis', name: 'Temaki Camarón', description: 'Cono con Pepino, Phila, Aguacate y Camarón', price: '$45', image: '/assets/menu.jpg' },
-    { category: 'temakis', name: 'Temaki Cangrejo', description: 'Cono con Pepino, Phila, Aguacate y Cangrejo', price: '$55', image: '/assets/menu.jpg' },
-    { category: 'temakis', name: 'Temaki Arrachera', description: 'Cono con Pepino, Phila, Aguacate y Arrachera', price: '$55', image: '/assets/menu.jpg' },
-    { category: 'temakis', name: 'Temaki Atún', description: 'Cono con Pepino, Phila, Aguacate y Atún', price: '$55', image: '/assets/menu.jpg' },
-    { category: 'temakis', name: 'Temaki Salmón', description: 'Cono con Pepino, Phila, Aguacate y Salmón', price: '$60', image: '/assets/menu.jpg' },
+    { category: 'temakis', name: 'Temaki Surimi', description: 'Cono con Pepino, Phila, Aguacate y Surimi', price: '$45', image: '/assets/platillos/temaki.jpg' },
+    { category: 'temakis', name: 'Temaki Camarón', description: 'Cono con Pepino, Phila, Aguacate y Camarón', price: '$45', image: '/assets/platillos/temaki.jpg' },
+    { category: 'temakis', name: 'Temaki Cangrejo', description: 'Cono con Pepino, Phila, Aguacate y Cangrejo', price: '$55', image: '/assets/platillos/temaki.jpg' },
+    { category: 'temakis', name: 'Temaki Arrachera', description: 'Cono con Pepino, Phila, Aguacate y Arrachera', price: '$55', image: '/assets/platillos/temaki.jpg' },
+    { category: 'temakis', name: 'Temaki Atún', description: 'Cono con Pepino, Phila, Aguacate y Atún', price: '$55', image: '/assets/platillos/temaki.jpg' },
+    { category: 'temakis', name: 'Temaki Salmón', description: 'Cono con Pepino, Phila, Aguacate y Salmón', price: '$60', image: '/assets/platillos/temaki.jpg' },
 
     // Makis
     { category: 'makis', name: 'Tanjun Maki', description: 'D: Aguacate, Phila, Pepino. F: Ajonjolí', price: '$65', image: '/assets/platillos/tanjun_maki.jpg' },
-    { category: 'makis', name: 'Yasai Maki', description: 'D: Aguacate, Phila, Pepino, Zanahoria. F: Ajonjolí', price: '$65', image: '/assets/menu.jpg' },
+    { category: 'makis', name: 'Yasai Maki', description: 'D: Aguacate, Phila, Pepino, Zanahoria. F: Ajonjolí', price: '$65', image: '/assets/platillos/yasai_maki.jpg' },
     { category: 'makis', name: 'California Maki', description: 'D: Aguacate, Phila, Pepino, Surimi. F: Ajonjolí', price: '$75', image: '/assets/platillos/california_maki.jpg' },
     { category: 'makis', name: 'Ebi Maki', description: 'D: Aguacate, Phila, Pepino, Camarón. F: Ajonjolí', price: '$85', image: '/assets/platillos/ebi_maki.jpg' },
     { category: 'makis', name: 'Ebi Sae Maki', description: 'D: Aguacate, Phila, Surimi, Camarón. F: Ajonjolí', price: '$90', image: '/assets/menu.jpg' },
@@ -67,7 +67,7 @@ const menuItems = [
     { category: 'makis', name: 'Guiyu Maki', description: 'D: Aguacate, Phila, Masago, Camarón, Atún. F: Salmón', price: '$150', image: '/assets/menu.jpg' },
 
     // Onigiris
-    { category: 'onigiris', name: 'Tanjun Onigiri', description: 'Relleno De Philadelphia Y Pepino', price: '$60', image: '/assets/menu.jpg' },
+    { category: 'onigiris', name: 'Tanjun Onigiri', description: 'Relleno De Philadelphia Y Pepino', price: '$60', image: '/assets/platillos/tanjun_onigiri.jpg' },
     { category: 'onigiris', name: 'Ebi Sae Onigiri', description: 'Relleno de Philadelphia, Surimi Y Camarón', price: '$80', image: '/assets/menu.jpg' },
     { category: 'onigiris', name: 'Niku Onigiri', description: 'Relleno De Philadelphia, Arrachera, Pollo Y Empanizado', price: '$85', image: '/assets/menu.jpg' },
 
@@ -77,7 +77,7 @@ const menuItems = [
     { category: 'makis_dulces', name: 'Avokado Maki', description: 'D: Phila, Pepino, Surimi, Camarón. F: Aguacate', price: '$105', image: '/assets/menu.jpg' },
     { category: 'makis_dulces', name: 'Ichigo Maki', description: 'D: Aguacate, Phila, Pepino, Camarón. F: Fresa', price: '$105', image: '/assets/platillos/ichigo_maiki.jpg' },
     { category: 'makis_dulces', name: 'Furutsu Maki', description: 'D: Aguacate, Phila, Cangrejo, Fresa. F: Plátano Frito', price: '$120', image: '/assets/menu.jpg' },
-    { category: 'makis_dulces', name: 'Beri Maki', description: 'D: Phila, Frambuesa, Zarzamora, Masago, Salmón. F: Alga Por Fuera', price: '$135', image: '/assets/menu.jpg' },
+    { category: 'makis_dulces', name: 'Beri Maki', description: 'D: Phila, Frambuesa, Zarzamora, Masago, Salmón. F: Alga Por Fuera', price: '$135', image: '/assets/platillos/beri_maki.jpg' },
     { category: 'makis_dulces', name: 'Shifudo Maki', description: 'D: Aguacate, Phila, Camarón, Salmón, Cangrejo, Masago, Atún. F: Alga Por Fuera', price: '$160', image: '/assets/menu.jpg' },
 
     // Extras
