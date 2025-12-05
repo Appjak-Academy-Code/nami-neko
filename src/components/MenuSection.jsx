@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Grid, List, Plus } from 'lucide-react';
+import { Grid, List, Plus, X } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 
 const categories = [
@@ -41,7 +41,7 @@ const menuItems = [
     { category: 'makis_empanizados', name: 'Ebi Crunch', description: 'D: Aguacate, Phila, Pepino, Camarón. F: Empanizado', price: '$95', image: '/assets/platillos/ebi_crunch.jpg', popular: true },
     { category: 'makis_empanizados', name: 'Tuna Crunch', description: 'D: Aguacate, Phila, Pepino, Atún. F: Empanizado', price: '$100', image: '/assets/platillos/tuna_crunch.jpg' },
     { category: 'makis_empanizados', name: 'Niku Crunch', description: 'D: Aguacate, Phila, Pepino, Arrachera. F: Empanizado', price: '$100', image: '/assets/menu.jpg' },
-    { category: 'makis_empanizados', name: 'Banana Crunch', description: 'D: Aguacate, Phila, Pepino, Camarón. F: Plátano Frito, Empanizado', price: '$105', image: '/assets/menu.jpg' },
+    { category: 'makis_empanizados', name: 'Banana Crunch', description: 'D: Aguacate, Phila, Pepino, Camarón. F: Plátano Frito, Empanizado', price: '$105', image: '/assets/platillos/banana_crunch.jpg' },
     { category: 'makis_empanizados', name: 'Double Crunch', description: 'D: Phila, Aguacate, Queso Gouda, Pollo empanizado. F: Empanizado', price: '$115', image: '/assets/platillos/double_crunch.jpg' },
     { category: 'makis_empanizados', name: 'Arrachera Crunch', description: 'D: Aguacate, Phila, Queso Gouda, Pollo. F: Arrachera, Empanizado', price: '$130', image: '/assets/menu.jpg' },
     { category: 'makis_empanizados', name: 'Guiyu Crunch', description: 'D: Aguacate, Phila, Cangrejo, Camarón. F: Salmón, Empanizado', price: '$150', image: '/assets/menu.jpg' },
@@ -73,7 +73,7 @@ const menuItems = [
 
     // Makis Dulces
     { category: 'makis_dulces', name: 'Kyuri Maki', description: 'D: Aguacate, Phila, Surimi, Camarón. F: Pepino', price: '$95', image: '/assets/menu.jpg' },
-    { category: 'makis_dulces', name: 'Banana Maki', description: 'D: Aguacate, Phila, Pepino, Camarón. F: Plátano Frito', price: '$95', image: '/assets/menu.jpg' },
+    { category: 'makis_dulces', name: 'Banana Maki', description: 'D: Aguacate, Phila, Pepino, Camarón. F: Plátano Frito', price: '$95', image: '/assets/platillos/banana_maki.jpg' },
     { category: 'makis_dulces', name: 'Avokado Maki', description: 'D: Phila, Pepino, Surimi, Camarón. F: Aguacate', price: '$105', image: '/assets/menu.jpg' },
     { category: 'makis_dulces', name: 'Ichigo Maki', description: 'D: Aguacate, Phila, Pepino, Camarón. F: Fresa', price: '$105', image: '/assets/platillos/ichigo_maiki.jpg' },
     { category: 'makis_dulces', name: 'Furutsu Maki', description: 'D: Aguacate, Phila, Cangrejo, Fresa. F: Plátano Frito', price: '$120', image: '/assets/menu.jpg' },
@@ -101,8 +101,36 @@ const menuItems = [
     { category: 'combos', name: 'Combo 3', description: '2 Rollitos (Ebi Sae/Sake/Ebi Crunch/Chikin Crunch) + 2 Yakimeshi Mixto + 1 Kushiagues Queso', price: '$389', image: '/assets/menu.jpg' },
 ];
 
+const MenuImage = ({ src, alt, className }) => {
+    const [isLoading, setIsLoading] = useState(true);
+
+    return (
+        <div className={`relative overflow-hidden ${className}`}>
+            {isLoading && (
+                <div className="absolute inset-0 flex items-center justify-center bg-gray-100 z-10">
+                    <motion.div
+                        animate={{ rotate: 360 }}
+                        transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
+                        className="text-2xl"
+                    >
+                        🍣
+                    </motion.div>
+                </div>
+            )}
+            <img
+                src={src}
+                alt={alt}
+                className={`w-full h-full object-cover transition-opacity duration-300 ${isLoading ? 'opacity-0' : 'opacity-100'}`}
+                onLoad={() => setIsLoading(false)}
+            />
+        </div>
+    );
+};
+
 const MenuSection = ({ viewMode, setViewMode }) => {
     const [activeCategory, setActiveCategory] = useState('combos');
+    const [selectedImage, setSelectedImage] = useState(null);
+    const [isImageLoading, setIsImageLoading] = useState(true);
     // const [viewMode, setViewMode] = useState('grid'); // Removed local state
     const { addToCart } = useCart();
 
@@ -220,13 +248,17 @@ const MenuSection = ({ viewMode, setViewMode }) => {
                                         exit={{ opacity: 0, scale: 0.9 }}
                                         transition={{ duration: 0.3 }}
                                         key={`${item.category}-${item.name}`}
-                                        className="group bg-white rounded-3xl p-4 shadow-lg hover:shadow-xl transition-shadow border border-gray-100 flex flex-col"
+                                        className="group bg-white rounded-3xl p-4 shadow-lg hover:shadow-xl transition-shadow border border-gray-100 flex flex-col cursor-pointer"
+                                        onClick={() => {
+                                            setIsImageLoading(true);
+                                            setSelectedImage(item);
+                                        }}
                                     >
-                                        <div className="relative overflow-hidden rounded-2xl mb-4 h-48 shrink-0">
-                                            <img
+                                        <div className="rounded-2xl mb-4 h-48 shrink-0 overflow-hidden">
+                                            <MenuImage
                                                 src={item.image}
                                                 alt={item.name}
-                                                className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500"
+                                                className="w-full h-full transform group-hover:scale-110 transition-transform duration-500"
                                             />
                                             {item.popular && (
                                                 <span className="absolute top-3 right-3 bg-sushi-orange text-white text-xs font-bold px-3 py-1 rounded-full shadow-md">
@@ -243,7 +275,10 @@ const MenuSection = ({ viewMode, setViewMode }) => {
                                                 {item.description}
                                             </p>
                                             <button
-                                                onClick={() => handleAddToCart(item)}
+                                                onClick={(e) => {
+                                                    e.stopPropagation();
+                                                    handleAddToCart(item);
+                                                }}
                                                 className="w-full py-2 rounded-xl border border-gray-200 font-bold text-sm text-gray-600 hover:bg-sushi-dark hover:text-white hover:border-sushi-dark transition-colors mt-auto flex items-center justify-center gap-2"
                                             >
                                                 <Plus size={16} />
@@ -269,10 +304,21 @@ const MenuSection = ({ viewMode, setViewMode }) => {
                                     </h3>
                                     <div className="grid gap-6">
                                         {catItems.map((item) => (
-                                            <div key={`${item.category}-${item.name}`} className="flex gap-4 md:gap-6 items-start group">
+                                            <div
+                                                key={`${item.category}-${item.name}`}
+                                                className="flex gap-4 md:gap-6 items-start group cursor-pointer"
+                                                onClick={() => {
+                                                    setIsImageLoading(true);
+                                                    setSelectedImage(item);
+                                                }}
+                                            >
                                                 {/* Optional: Small Image in List View */}
                                                 <div className="w-20 h-20 md:w-24 md:h-24 shrink-0 rounded-xl overflow-hidden bg-gray-100">
-                                                    <img src={item.image} alt={item.name} className="w-full h-full object-cover" />
+                                                    <MenuImage
+                                                        src={item.image}
+                                                        alt={item.name}
+                                                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                                                    />
                                                 </div>
                                                 <div className="flex-grow border-b border-gray-100 pb-6 group-last:border-0">
                                                     <div className="flex justify-between items-baseline mb-1">
@@ -280,7 +326,10 @@ const MenuSection = ({ viewMode, setViewMode }) => {
                                                         <div className="flex items-center gap-4">
                                                             <span className="text-lg font-bold text-sushi-orange">{item.price}</span>
                                                             <button
-                                                                onClick={() => handleAddToCart(item)}
+                                                                onClick={(e) => {
+                                                                    e.stopPropagation();
+                                                                    handleAddToCart(item);
+                                                                }}
                                                                 className="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-sushi-dark hover:bg-sushi-orange hover:text-white transition-colors"
                                                             >
                                                                 <Plus size={18} />
@@ -306,6 +355,79 @@ const MenuSection = ({ viewMode, setViewMode }) => {
                     </a>
                 </div>
             </div>
+
+            {/* Image Modal */}
+            <AnimatePresence>
+                {selectedImage && (
+                    <motion.div
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        onClick={() => setSelectedImage(null)}
+                        className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
+                    >
+                        <motion.div
+                            initial={{ scale: 0.9, opacity: 0 }}
+                            animate={{ scale: 1, opacity: 1 }}
+                            exit={{ scale: 0.9, opacity: 0 }}
+                            transition={{ type: "spring", damping: 25, stiffness: 300 }}
+                            onClick={(e) => e.stopPropagation()}
+                            className="relative max-w-[95vw] max-h-[90vh] w-auto bg-white rounded-3xl overflow-hidden shadow-2xl flex flex-col"
+                        >
+                            <button
+                                onClick={() => setSelectedImage(null)}
+                                className="absolute top-4 right-4 z-10 p-2 bg-black/50 hover:bg-black/70 text-white rounded-full transition-colors backdrop-blur-md"
+                            >
+                                <X size={24} />
+                            </button>
+
+                            <div className="flex-1 overflow-hidden bg-gray-100 flex items-center justify-center relative min-h-[200px]">
+                                {isImageLoading && (
+                                    <div className="absolute inset-0 flex items-center justify-center">
+                                        <motion.div
+                                            animate={{ rotate: 360 }}
+                                            transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
+                                            className="text-4xl"
+                                        >
+                                            🍣
+                                        </motion.div>
+                                    </div>
+                                )}
+                                <img
+                                    src={selectedImage.image}
+                                    alt={selectedImage.name}
+                                    className={`max-w-full max-h-[60vh] md:max-h-[70vh] w-auto object-contain transition-opacity duration-300 ${isImageLoading ? 'opacity-0' : 'opacity-100'}`}
+                                    onLoad={() => setIsImageLoading(false)}
+                                />
+                            </div>
+
+                            <div className="p-6 bg-white shrink-0">
+                                <div className="flex justify-between items-start mb-2">
+                                    <h3 className="text-2xl font-display font-black text-sushi-dark">
+                                        {selectedImage.name}
+                                    </h3>
+                                    <span className="text-xl font-bold text-sushi-orange">
+                                        {selectedImage.price}
+                                    </span>
+                                </div>
+                                <p className="text-gray-500 mb-6">
+                                    {selectedImage.description}
+                                </p>
+                                <button
+                                    onClick={() => {
+                                        handleAddToCart(selectedImage);
+                                        setSelectedImage(null);
+                                    }}
+                                    className="w-full py-3 rounded-xl bg-sushi-dark text-white font-bold hover:bg-sushi-orange transition-colors flex items-center justify-center gap-2"
+                                >
+                                    <Plus size={20} />
+                                    Agregar al carrito
+                                </button>
+                            </div>
+                        </motion.div>
+                    </motion.div>
+                )}
+            </AnimatePresence>
         </section>
     );
 };

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import Layout from './components/Layout';
 import HeroSection from './components/HeroSection';
+import PromotionsSection from './components/PromotionsSection';
 import MenuSection from './components/MenuSection';
 import LocationSection from './components/LocationSection';
 import CartDrawer from './components/CartDrawer';
@@ -20,6 +21,7 @@ function App() {
     <CartProvider>
       <Layout>
         <HeroSection onViewMenu={handleViewMenu} />
+        <PromotionsSection />
         <MenuSection viewMode={menuViewMode} setViewMode={setMenuViewMode} />
         <LocationSection />
         <CartDrawer />
