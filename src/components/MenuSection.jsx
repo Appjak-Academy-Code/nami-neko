@@ -21,28 +21,28 @@ const menuItems = [
     // Yakimeshi
     { category: 'yakimeshi', name: 'Yakimeshi Yasai', description: 'Zanahoria, Calabaza, Cebolla, Arroz', price: '$70', image: '/assets/menu.jpg' },
     { category: 'yakimeshi', name: 'Yakimeshi Chikin', description: 'Zanahoria, Calabaza, Cebolla, Pollo, Arroz', price: '$80', image: '/assets/menu.jpg' },
-    { category: 'yakimeshi', name: 'Yakimeshi Ebi', description: 'Zanahoria, Calabaza, Cebolla, Camarón, Arroz', price: '$85', image: '/assets/menu.jpg' },
+    { category: 'yakimeshi', name: 'Yakimeshi Ebi', description: 'Zanahoria, Calabaza, Cebolla, Camarón, Arroz', price: '$85', image: '/assets/platillos/yakimeshi_ebi.jpg' },
     { category: 'yakimeshi', name: 'Yakimeshi Niku', description: 'Zanahoria, Calabaza, Cebolla, Arrachera, Arroz', price: '$85', image: '/assets/menu.jpg' },
-    { category: 'yakimeshi', name: 'Yakimeshi Mixto', description: 'Zanahoria, Calabaza, Cebolla, Arrachera, Pollo, Camarón, Arroz', price: '$95', image: '/assets/menu.jpg', popular: true },
+    { category: 'yakimeshi', name: 'Yakimeshi Mixto', description: 'Zanahoria, Calabaza, Cebolla, Arrachera, Pollo, Camarón, Arroz', price: '$95', image: '/assets/platillos/yakimeshi_mixto.jpg', popular: true },
 
     // Entradas
-    { category: 'entradas', name: 'Kushiagues Banana (6)', description: 'Rodajas De Plátano Macho Empanizados', price: '$60', image: '/assets/menu.jpg' },
-    { category: 'entradas', name: 'Kushiagues Queso (5)', description: 'Cubos De Queso Empanizados', price: '$90', image: '/assets/menu.jpg', popular: true },
-    { category: 'entradas', name: 'Kushiagues Ebi (5)', description: 'Camarones Corte Mariposa Empanizados', price: '$90', image: '/assets/menu.jpg' },
-    { category: 'entradas', name: 'Kushiagues Ebi Phila (5)', description: 'Camarones Corte Mariposa Rellenos De Arroz Y Philadelphia Empanizados', price: '$115', image: '/assets/menu.jpg' },
+    { category: 'entradas', name: 'Kushiagues Banana (6)', description: 'Rodajas De Plátano Macho Empanizados', price: '$60', image: '/assets/platillos/kushiagues_banana.jpg' },
+    { category: 'entradas', name: 'Kushiagues Queso (5)', description: 'Cubos De Queso Empanizados', price: '$90', image: '/assets/platillos/kushiagues_quesito.jpg', popular: true },
+    { category: 'entradas', name: 'Kushiagues Ebi (5)', description: 'Camarones Corte Mariposa Empanizados', price: '$90', image: '/assets/platillos/kushiagues_ebi.jpg' },
+    { category: 'entradas', name: 'Kushiagues Ebi Phila (5)', description: 'Camarones Corte Mariposa Rellenos De Arroz Y Philadelphia Empanizados', price: '$115', image: '/assets/platillos/kushiagues_ebi_phila.jpg' },
 
     // Udon
-    { category: 'udon', name: 'Udon Sencillo', description: 'Pasta Udon Con Verduras A La Plancha, Salsa De Anguila. Elige: Pollo / Camarón / Arrachera', price: '$105', image: '/assets/menu.jpg' },
-    { category: 'udon', name: 'Udon Especial', description: 'Pasta Udon Con Verduras, Salsa De Anguila, Cangrejo, Salmón, Arrachera y Camarón.', price: '$150', image: '/assets/menu.jpg' },
+    { category: 'udon', name: 'Udon Sencillo', description: 'Pasta Udon Con Verduras A La Plancha, Salsa De Anguila. Elige: Pollo / Camarón / Arrachera', price: '$105', image: '/assets/platillos/udon_sencillo.jpg' },
+    { category: 'udon', name: 'Udon Especial', description: 'Pasta Udon Con Verduras, Salsa De Anguila, Cangrejo, Salmón, Arrachera y Camarón.', price: '$150', image: '/assets/platillos/udon_especial.jpg' },
 
     // Makis Empanizados
-    { category: 'makis_empanizados', name: 'Sae Crunch', description: 'D: Aguacate, Phila, Pepino, Surimi. F: Empanizado', price: '$85', image: '/assets/menu.jpg' },
+    { category: 'makis_empanizados', name: 'Sae Crunch', description: 'D: Aguacate, Phila, Pepino, Surimi. F: Empanizado', price: '$85', image: '/assets/platillos/sae_crunch.jpg' },
     { category: 'makis_empanizados', name: 'Chikin Crunch', description: 'D: Aguacate, Phila, Pepino, Pollo. F: Empanizado', price: '$95', image: '/assets/menu.jpg' },
-    { category: 'makis_empanizados', name: 'Ebi Crunch', description: 'D: Aguacate, Phila, Pepino, Camarón. F: Empanizado', price: '$95', image: '/assets/menu.jpg', popular: true },
-    { category: 'makis_empanizados', name: 'Tuna Crunch', description: 'D: Aguacate, Phila, Pepino, Atún. F: Empanizado', price: '$100', image: '/assets/menu.jpg' },
+    { category: 'makis_empanizados', name: 'Ebi Crunch', description: 'D: Aguacate, Phila, Pepino, Camarón. F: Empanizado', price: '$95', image: '/assets/platillos/ebi_crunch.jpg', popular: true },
+    { category: 'makis_empanizados', name: 'Tuna Crunch', description: 'D: Aguacate, Phila, Pepino, Atún. F: Empanizado', price: '$100', image: '/assets/platillos/tuna_crunch.jpg' },
     { category: 'makis_empanizados', name: 'Niku Crunch', description: 'D: Aguacate, Phila, Pepino, Arrachera. F: Empanizado', price: '$100', image: '/assets/menu.jpg' },
     { category: 'makis_empanizados', name: 'Banana Crunch', description: 'D: Aguacate, Phila, Pepino, Camarón. F: Plátano Frito, Empanizado', price: '$105', image: '/assets/menu.jpg' },
-    { category: 'makis_empanizados', name: 'Double Crunch', description: 'D: Phila, Aguacate, Queso Gouda, Pollo empanizado. F: Empanizado', price: '$115', image: '/assets/menu.jpg' },
+    { category: 'makis_empanizados', name: 'Double Crunch', description: 'D: Phila, Aguacate, Queso Gouda, Pollo empanizado. F: Empanizado', price: '$115', image: '/assets/platillos/double_crunch.jpg' },
     { category: 'makis_empanizados', name: 'Arrachera Crunch', description: 'D: Aguacate, Phila, Queso Gouda, Pollo. F: Arrachera, Empanizado', price: '$130', image: '/assets/menu.jpg' },
     { category: 'makis_empanizados', name: 'Guiyu Crunch', description: 'D: Aguacate, Phila, Cangrejo, Camarón. F: Salmón, Empanizado', price: '$150', image: '/assets/menu.jpg' },
 
@@ -55,14 +55,14 @@ const menuItems = [
     { category: 'temakis', name: 'Temaki Salmón', description: 'Cono con Pepino, Phila, Aguacate y Salmón', price: '$60', image: '/assets/menu.jpg' },
 
     // Makis
-    { category: 'makis', name: 'Tanjun Maki', description: 'D: Aguacate, Phila, Pepino. F: Ajonjolí', price: '$65', image: '/assets/menu.jpg' },
+    { category: 'makis', name: 'Tanjun Maki', description: 'D: Aguacate, Phila, Pepino. F: Ajonjolí', price: '$65', image: '/assets/platillos/tanjun_maki.jpg' },
     { category: 'makis', name: 'Yasai Maki', description: 'D: Aguacate, Phila, Pepino, Zanahoria. F: Ajonjolí', price: '$65', image: '/assets/menu.jpg' },
-    { category: 'makis', name: 'California Maki', description: 'D: Aguacate, Phila, Pepino, Surimi. F: Ajonjolí', price: '$75', image: '/assets/menu.jpg' },
-    { category: 'makis', name: 'Ebi Maki', description: 'D: Aguacate, Phila, Pepino, Camarón. F: Ajonjolí', price: '$85', image: '/assets/menu.jpg' },
+    { category: 'makis', name: 'California Maki', description: 'D: Aguacate, Phila, Pepino, Surimi. F: Ajonjolí', price: '$75', image: '/assets/platillos/california_maki.jpg' },
+    { category: 'makis', name: 'Ebi Maki', description: 'D: Aguacate, Phila, Pepino, Camarón. F: Ajonjolí', price: '$85', image: '/assets/platillos/ebi_maki.jpg' },
     { category: 'makis', name: 'Ebi Sae Maki', description: 'D: Aguacate, Phila, Surimi, Camarón. F: Ajonjolí', price: '$90', image: '/assets/menu.jpg' },
     { category: 'makis', name: 'Kani Maki', description: 'D: Aguacate, Phila, Pepino, Cangrejo. F: Ajonjolí', price: '$90', image: '/assets/menu.jpg' },
     { category: 'makis', name: 'Sake Maki', description: 'D: Aguacate, Phila, Pepino, Salmón. F: Ajonjolí', price: '$95', image: '/assets/menu.jpg' },
-    { category: 'makis', name: 'Tuna Maki', description: 'D: Aguacate, Phila, Pepino, Atún. F: Furikake Salmón', price: '$105', image: '/assets/menu.jpg' },
+    { category: 'makis', name: 'Tuna Maki', description: 'D: Aguacate, Phila, Pepino, Atún. F: Furikake Salmón', price: '$105', image: '/assets/platillos/tuna_maki.jpg' },
     { category: 'makis', name: 'Furikake Maki', description: 'D: Aguacate, Phila, Masago, Atún, Salmón. F: Furikake De Salmón', price: '$135', image: '/assets/menu.jpg' },
     { category: 'makis', name: 'Guiyu Maki', description: 'D: Aguacate, Phila, Masago, Camarón, Atún. F: Salmón', price: '$150', image: '/assets/menu.jpg' },
 
@@ -75,7 +75,7 @@ const menuItems = [
     { category: 'makis_dulces', name: 'Kyuri Maki', description: 'D: Aguacate, Phila, Surimi, Camarón. F: Pepino', price: '$95', image: '/assets/menu.jpg' },
     { category: 'makis_dulces', name: 'Banana Maki', description: 'D: Aguacate, Phila, Pepino, Camarón. F: Plátano Frito', price: '$95', image: '/assets/menu.jpg' },
     { category: 'makis_dulces', name: 'Avokado Maki', description: 'D: Phila, Pepino, Surimi, Camarón. F: Aguacate', price: '$105', image: '/assets/menu.jpg' },
-    { category: 'makis_dulces', name: 'Ichigo Maki', description: 'D: Aguacate, Phila, Pepino, Camarón. F: Fresa', price: '$105', image: '/assets/menu.jpg' },
+    { category: 'makis_dulces', name: 'Ichigo Maki', description: 'D: Aguacate, Phila, Pepino, Camarón. F: Fresa', price: '$105', image: '/assets/platillos/ichigo_maiki.jpg' },
     { category: 'makis_dulces', name: 'Furutsu Maki', description: 'D: Aguacate, Phila, Cangrejo, Fresa. F: Plátano Frito', price: '$120', image: '/assets/menu.jpg' },
     { category: 'makis_dulces', name: 'Beri Maki', description: 'D: Phila, Frambuesa, Zarzamora, Masago, Salmón. F: Alga Por Fuera', price: '$135', image: '/assets/menu.jpg' },
     { category: 'makis_dulces', name: 'Shifudo Maki', description: 'D: Aguacate, Phila, Camarón, Salmón, Cangrejo, Masago, Atún. F: Alga Por Fuera', price: '$160', image: '/assets/menu.jpg' },
@@ -97,7 +97,7 @@ const menuItems = [
     { category: 'combos', name: 'Combo 2', description: '1 Yakimeshi Mixto + 1 Sake Maki/Ebi Crunch + 1 Bebida', price: '$179', image: '/assets/menu.jpg', popular: true },
     { category: 'combos', name: 'Combo Udon', description: '1 Udon Sencillo + 1 Kushiagues Banana', price: '$129', image: '/assets/menu.jpg' },
     { category: 'combos', name: 'Combo Yakimeshi', description: '1 Yakimeshi Mixto + 1 Kushiagues Queso', price: '$159', image: '/assets/menu.jpg' },
-    { category: 'combos', name: 'Combo Kushiagues', description: '1 Banana + 1 Queso + 1 Ebi', price: '$189', image: '/assets/menu.jpg' },
+    { category: 'combos', name: 'Combo Kushiagues', description: '1 Banana + 1 Queso + 1 Ebi', price: '$189', image: '/assets/platillos/combo_kushiagues.jpg' },
     { category: 'combos', name: 'Combo 3', description: '2 Rollitos (Ebi Sae/Sake/Ebi Crunch/Chikin Crunch) + 2 Yakimeshi Mixto + 1 Kushiagues Queso', price: '$389', image: '/assets/menu.jpg' },
 ];
 

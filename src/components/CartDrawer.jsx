@@ -11,10 +11,12 @@ const CartDrawer = () => {
         removeFromCart,
         updateQuantity,
         cartTotal,
-        clearCart
+        clearCart,
+        customerName,
+        setCustomerName
     } = useCart();
 
-    const [customerName, setCustomerName] = useState('');
+    // Removed local state for customerName since it's now in context
 
     const handleCheckout = () => {
         if (!customerName.trim()) {
@@ -24,9 +26,18 @@ const CartDrawer = () => {
 
         if (cartItems.length === 0) return;
 
-        const orderId = `ORD-${Math.floor(Math.random() * 10000)}`;
-        const date = new Date().toLocaleDateString('es-MX', { day: '2-digit', month: 'short', year: 'numeric' });
-        const time = new Date().toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' });
+        const now = new Date();
+        const day = String(now.getDate()).padStart(2, '0');
+        const month = String(now.getMonth() + 1).padStart(2, '0');
+        const year = String(now.getFullYear()).slice(-2);
+        const hours = String(now.getHours()).padStart(2, '0');
+        const minutes = String(now.getMinutes()).padStart(2, '0');
+        const seconds = String(now.getSeconds()).padStart(2, '0');
+
+        const orderId = `ORDEN-${day}-${month}-${year}-${hours}-${minutes}-${seconds}`;
+
+        const dateStr = now.toLocaleDateString('es-MX', { day: '2-digit', month: 'short', year: 'numeric' });
+        const timeStr = now.toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit', hour12: true });
 
         // Build beautifully formatted message
         let message = '🛒 *ORDEN DE COMPRA*\n';
@@ -34,8 +45,8 @@ const CartDrawer = () => {
 
         message += '📋 *Detalles del Pedido*\n';
         message += `   • ID: ${orderId}\n`;
-        message += `   • Fecha: ${date}\n`;
-        message += `   • Hora: ${time}\n\n`;
+        message += `   • Fecha: ${dateStr}\n`;
+        message += `   • Hora: ${timeStr}\n\n`;
 
         message += '👤 *Cliente*\n';
         message += `   ${customerName}\n\n`;
@@ -44,7 +55,7 @@ const CartDrawer = () => {
         message += '━━━━━━━━━━━━━━━━━━━━━━━\n';
 
         cartItems.forEach((item, index) => {
-            message += `\n${index + 1}. *${item.name}*\n`;
+            message += `\n${index + 1}. ${item.name}\n`;
             message += `   🔢 Cantidad: ${item.quantity}\n`;
             message += `   💰 Precio: $${item.price} c/u\n`;
             message += `   💵 Subtotal: $${item.price * item.quantity}\n`;
@@ -54,9 +65,10 @@ const CartDrawer = () => {
         });
 
         message += '\n━━━━━━━━━━━━━━━━━━━━━━━\n';
-        message += `💵 *TOTAL A PAGAR: $${cartTotal}*\n`;
+        message += '\n━━━━━━━━━━━━━━━━━━━━━━━\n';
+        message += '⚠️ _Nota: El total final y la disponibilidad de los platillos serán confirmados por el restaurante al recibir este mensaje._ ⚠️\n';
         message += '━━━━━━━━━━━━━━━━━━━━━━━\n\n';
-        message += '¡Gracias por tu pedido! 🍣✨';
+        message += '¡Gracias!';
 
         const encodedMessage = encodeURIComponent(message);
         const whatsappLink = `whatsapp://send?phone=522212969068&text=${encodedMessage}`;

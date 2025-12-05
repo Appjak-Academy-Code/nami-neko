@@ -21,11 +21,23 @@ export const CartProvider = ({ children }) => {
         }
     });
 
+    const [customerName, setCustomerName] = useState(() => {
+        try {
+            return localStorage.getItem('nami_customer_name') || '';
+        } catch (error) {
+            return '';
+        }
+    });
+
     const [isCartOpen, setIsCartOpen] = useState(false);
 
     useEffect(() => {
         localStorage.setItem('nami_cart', JSON.stringify(cartItems));
     }, [cartItems]);
+
+    useEffect(() => {
+        localStorage.setItem('nami_customer_name', customerName);
+    }, [customerName]);
 
     const addToCart = (item, quantity = 1, notes = '') => {
         setCartItems(prev => {
@@ -78,7 +90,9 @@ export const CartProvider = ({ children }) => {
             isCartOpen,
             setIsCartOpen,
             cartTotal,
-            cartCount
+            cartCount,
+            customerName,
+            setCustomerName
         }}>
             {children}
         </CartContext.Provider>
