@@ -5,6 +5,7 @@ import PromotionsSection from './components/PromotionsSection';
 import MenuSection from './components/MenuSection';
 import LocationSection from './components/LocationSection';
 import CartDrawer from './components/CartDrawer';
+import TempuraGiftBanner from './components/TempuraGiftBanner';
 import { CartProvider } from './context/CartContext';
 
 function App() {
@@ -25,6 +26,7 @@ function App() {
         <MenuSection viewMode={menuViewMode} setViewMode={setMenuViewMode} />
         <LocationSection />
         <CartDrawer />
+        <TempuraGiftBanner />
       </Layout>
     </CartProvider>
   );
